@@ -1,0 +1,11 @@
+{
+    "ScreenWidth": 480,
+    "ScreenLength": 480,
+    "KeyBinds": {
+        "Forward": "w",
+        "Left": "a",
+        "Down": "s",
+        "Right": "d",
+        "PauseMenu": "Key.esc"
+    }
+}
