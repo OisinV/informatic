@@ -4,7 +4,7 @@ root = tk.Tk()
 root.title("Login Grabber")
 root.geometry("480x480")
 
-def LoginGrabber():
+def LoginGrabber(event):
     Username = entry1.get()
     Password = entry2.get()
 
@@ -13,6 +13,9 @@ def LoginGrabber():
 
     print(f"""Username: {Username}
 Password: {Password}""")
+
+    label3.config(text="Form send")
+    root.after(5000, lambda: label3.config(text="Form not send"))
 
 form = tk.Frame(root)
 form.pack(pady=20)
@@ -29,6 +32,7 @@ entry2.grid(row=1, column=1)
 
 button = tk.Button(root, text="Send Form")
 button.pack()
+root.bind("<Return>", LoginGrabber)
 
 label3 = tk.Label(root, text="Form not send")
 label3.pack()
