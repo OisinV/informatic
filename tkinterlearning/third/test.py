@@ -5,20 +5,31 @@ root.title("Login Grabber")
 root.geometry("480x480")
 
 def LoginGrabber(event):
-    Username = entry1.get()
-    Password = entry2.get()
+    if SoulAgree.get():
+        Username = entry1.get()
+        Password = entry2.get()
 
-    entry1.delete(0, tk.END)
-    entry2.delete(0, tk.END)
+        if Username == "" or Password == "":
+            label3.config(text="Cannot send an empty form!")
+            root.after(5000, lambda: label3.config(text="Form not send"))
+            return
 
-    print(f"""Username: {Username}
-Password: {Password}""")
+        entry1.delete(0, tk.END)
+        entry2.delete(0, tk.END)
 
-    label3.config(text="Form send")
-    root.after(5000, lambda: label3.config(text="Form not send"))
+        print(f"""CONTENT FORM:
+    Username: {Username}
+    Password: {Password}
+    And recieved empty pringles can!""")
 
-form = tk.Frame(root)
-form.pack(pady=20)
+        label3.config(text="Form send")
+        root.after(5000, lambda: label3.config(text="Form not send"))
+    else:
+        label3.config(text="Need to agree to soul being sold!")
+        root.after(5000, lambda: label3.config(text="Form not send"))
+
+form = tk.Frame(root, pady=20)
+form.pack()
 
 label1 = tk.Label(form, text="Username")
 label1.grid(row=0, column=0)
@@ -30,7 +41,11 @@ label2.grid(row=1, column=0)
 entry2 = tk.Entry(form)
 entry2.grid(row=1, column=1)
 
-button = tk.Button(root, text="Send Form")
+SoulAgree = tk.BooleanVar()
+Check = tk.Checkbutton(root, text="I agree to my soul being sold to the developer of this code.", variable=SoulAgree)
+Check.pack()
+
+button = tk.Button(root, text="Send Form", command=lambda: LoginGrabber(None))
 button.pack()
 root.bind("<Return>", LoginGrabber)
 

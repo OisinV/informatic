@@ -1,3 +1,4 @@
-__all__ = ['CustomTurtleRegist']
+__all__ = ['Music', 'Turtle']
 
-from . import CustomTurtleRegist
+from . import Music
+from . import Turtle
