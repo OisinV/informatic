@@ -7,5 +7,6 @@
         "Down": "s",
         "Right": "d",
         "PauseMenu": "Key.esc"
-    }
+    },
+    "WorldGen": "WorldGen0"
 }
