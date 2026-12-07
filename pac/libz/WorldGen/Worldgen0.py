@@ -1,7 +1,7 @@
 import random as rnd
 
 class MazeHKill:
-    """Make the maze which is contained by the chunk"""
+    """Make the maze which is contained by the chunk, using the Hunt and Kill method"""
     def __init__(self, seed:str):
         self.seed = seed
 
@@ -15,4 +15,8 @@ class MazeHKill:
 
     def RandomOrigin(self):
         rnd.seed(self.seed)
-        self.cor = (rnd.randint(0, 16), rnd.randint(0, 16))
+        self.cor = (rnd.randint(0, 17), rnd.randint(0, 17))
+        # range chunk = 15, added extra 1 on all sides for world gen purposes
+
+        print(self.cor)
+        

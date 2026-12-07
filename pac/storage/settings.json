@@ -8,5 +8,5 @@
         "Right": "d",
         "PauseMenu": "Key.esc"
     },
-    "WorldGen": "WorldGen0"
+    "WorldGen": "WorldGen0" // for new worlds, old ones are already defined! (with their own world gen settings)
 }
