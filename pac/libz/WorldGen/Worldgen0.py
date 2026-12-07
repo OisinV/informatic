@@ -15,8 +15,13 @@ class MazeHKill:
 
     def RandomOrigin(self):
         rnd.seed(self.seed)
-        self.cor = (rnd.randint(0, 17), rnd.randint(0, 17))
+        cor = (rnd.randint(0, 17), rnd.randint(0, 17))
         # range chunk = 15, added extra 1 on all sides for world gen purposes
 
-        print(self.cor)
+        return cor
+
+    def Tunnel(self):
+        cor = Self.RandomOrigin()
         
+        while True:
+            pass
