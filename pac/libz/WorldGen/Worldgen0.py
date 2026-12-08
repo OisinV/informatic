@@ -1,5 +1,6 @@
 """The first worldgen implemented, also my first world/maze gen ever!"""
 version = "0.0.0a"
+worldgen = "0"
 Tile = 30
 
 import random as rnd
