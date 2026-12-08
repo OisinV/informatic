@@ -53,7 +53,7 @@ class MazeT0:
                 DeltaCorDirection[2] = (-1, 0) # Check if near edge of left
             elif cor[0] == 17:
                 DeltaCorDirection[4] = (1, 0) # Check if near edge of right
-            # genius comments honestly, oscar level
+            # ^^^ The "no you don't" code
 
             dcor = DeltaCorDirection[direction]
 
