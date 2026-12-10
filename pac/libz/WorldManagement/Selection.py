@@ -39,37 +39,50 @@ def _test():
 def temp(xplus: int, yplus:int, cor:Coordl0|Coord):
     print("\nStart\n")
 
-    for i in range(0, 5, 1):
-        tx = (xplus/2) + (cor[-i][0]/2)
-        sx = int((tx - int(tx)) * 2)
-    
+    slist = []
+
+    for i in range(1, 6, 1):
+        tx = xplus + cor[-i][0]
+        sx = tx % 2
+        xplus = tx//2
+
+        ty = yplus + cor[-i][1]
+        sy = ty%2
+        yplus = ty//2
+
+        scor = (i, sx, sy)
+        slist.append(scor)
+
+        print(f"i: {i}, x: {tx}, {sx}, {xplus}, y: {ty}, {sy}, {yplus}")
+
+    print(slist)
     print("\nEnd\n")
 
     return
-    print(f"\n000\n")
-    tlist: list[tuple[int,int]] = []
-    for i in range(0, 5, 1):
-        c = 2**(4 - i)
+    #print(f"\n000\n")
+    #tlist: list[tuple[int,int]] = []
+    #for i in range(0, 5, 1):
+    #    c = 2**(4 - i)
+#
+    #    bx = xplus + (cor[i][0]*c)
+    #    tx = bx//c
+    #    xplus = bx - (tx * c)
+#
+    #    by = yplus + (cor[i][1]*c)
+    #    ty = by//c
+    #    yplus = by - (ty * c)
+#
+    #    tcor = (tx, ty)
+    #    tlist.append(tcor)
+#
+    #    print(f"y: {ty}, {by}, {yplus}, x: {tx}, {bx}, {xplus}")
+#
+    #print(tlist)
+    #coord = (tlist[0], tlist[1], tlist[2], tlist[3], tlist[4])
+    #print(f"\n111\n")
+    #return coord
 
-        bx = xplus + (cor[i][0]*c)
-        tx = bx//c
-        xplus = bx - (tx * c)
-
-        by = yplus + (cor[i][1]*c)
-        ty = by//c
-        yplus = by - (ty * c)
-
-        tcor = (tx, ty)
-        tlist.append(tcor)
-
-        print(f"y: {ty}, {by}, {yplus}, x: {tx}, {bx}, {xplus}")
-
-    print(tlist)
-    coord = (tlist[0], tlist[1], tlist[2], tlist[3], tlist[4])
-    print(f"\n111\n")
-    return coord
-
-testcoord: Coord = ((2,1), (0,1), (1,0), (0, 1), (1, 0), (14, 12))
+testcoord: Coord = ((2,1), (0,1), (1,0), (0,1), (1,0), (14, 12))
 
 temp(0, 0, testcoord)
-temp(0, 3, testcoord)
+temp(0, 1, testcoord)
