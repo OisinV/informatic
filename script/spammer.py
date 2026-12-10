@@ -34,6 +34,8 @@ def Repeating():
     kb.press("v")
     kb.release("v")
     kb.release(Key.ctrl)
+    kb.press(Key.enter)
+    kb.release(Key.enter)
     time.sleep(5)
 
 Repeating()
