@@ -8,7 +8,7 @@ kb = Controller()
 text = {
   0: "Script has run into an error, please wait until maintenance comes and fixes it!",
   1: "💅✨ DrOgE WOrSt ✨💅",
-  2: "Bobi Bobbert~",
+  2: "Bobi Babbert~",
   3: "Bobi boy",
   4: "Boey"
 }
