@@ -1,4 +1,5 @@
 from pynput.keyboard import Key, Controller
+import pyperclip
 import time
 import random
 
@@ -25,8 +26,11 @@ def Repeating():
     elif r <= 20:
       t = 4
     
-    for l in text[t]:
-      kb.type(l)
+    pyperclip.copy(text[t])
+    kb.press(Key.ctrl)
+    kb.press("v")
+    kb.release("v")
+    kb.release(Key.ctrl)
     time.sleep(5)
 
 Repeating()
