@@ -37,6 +37,15 @@ def _test():
     # l4: max infinite, l3: literal 0 or 1 xy, l2: literal 0 or 1 xy, l1: literal 0 or 1 xy, l0: literal 0 or 1 xy, chunk: 0,16 xy
 
 def temp(xplus: int, yplus:int, cor:Coordl0|Coord):
+    print("\nStart\n")
+
+    for i in range(0, 5, 1):
+        tx = (xplus/2) + (cor[-i][0]/2)
+        sx = int((tx - int(tx)) * 2)
+    
+    print("\nEnd\n")
+
+    return
     print(f"\n000\n")
     tlist: list[tuple[int,int]] = []
     for i in range(0, 5, 1):
