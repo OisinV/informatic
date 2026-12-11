@@ -3,18 +3,13 @@ from typing import Literal, Any
 type chunk = list[list[str, Any]]
 type Coord = tuple[
         tuple[int,int], # l4
-        tuple[Literal[0,1],Literal[0,1]], # l3
-        tuple[Literal[0,1],Literal[0,1]], # l2
-        tuple[Literal[0,1],Literal[0,1]], # l1
-        tuple[Literal[0,1],Literal[0,1]], # l0
+        tuple[int,int], # l3, l2, l1, l0
         tuple[int,int] # chunk
         ]
 type Coordl0 = tuple[
         tuple[int,int], # l4
-        tuple[Literal[0,1],Literal[0,1]], # l3
-        tuple[Literal[0,1],Literal[0,1]], # l2
-        tuple[Literal[0,1],Literal[0,1]], # l1
-        tuple[Literal[0,1],Literal[0,1]], # l0
+        tuple[int,int] # 4 length bytes
+        # left to right = l3, l2, l1, l0
         ]
 type l0 = list[list[list[list[str, Any]]]]
 
@@ -39,50 +34,22 @@ def _test():
 def temp(xplus: int, yplus:int, cor:Coordl0|Coord):
     print("\nStart\n")
 
-    slist = []
+    x = (cor[1][0] + xplus) & 0b1111
+    xl4 = (((xplus + cor[1][0]) - x) // 32) + cor[0][0]
 
-    for i in range(1, 6, 1):
-        tx = xplus + cor[-i][0]
-        sx = tx % 2
-        xplus = tx//2
+    y = (cor[1][1] + yplus) & 0b1111
+    yl4 = (((yplus + cor[1][1]) - y) // 32) + cor[0][1]
 
-        ty = yplus + cor[-i][1]
-        sy = ty%2
-        yplus = ty//2
+    print(f"x: {bin(x)}, {x}, {bin(xl4)}, {xl4}, y: {bin(y)}, {y}, {bin(yl4)}, {yl4}")
 
-        scor = (i, sx, sy)
-        slist.append(scor)
-
-        print(f"i: {i}, x: {tx}, {sx}, {xplus}, y: {ty}, {sy}, {yplus}")
-
-    print(slist)
     print("\nEnd\n")
 
     return
-    #print(f"\n000\n")
-    #tlist: list[tuple[int,int]] = []
-    #for i in range(0, 5, 1):
-    #    c = 2**(4 - i)
-#
-    #    bx = xplus + (cor[i][0]*c)
-    #    tx = bx//c
-    #    xplus = bx - (tx * c)
-#
-    #    by = yplus + (cor[i][1]*c)
-    #    ty = by//c
-    #    yplus = by - (ty * c)
-#
-    #    tcor = (tx, ty)
-    #    tlist.append(tcor)
-#
-    #    print(f"y: {ty}, {by}, {yplus}, x: {tx}, {bx}, {xplus}")
-#
-    #print(tlist)
-    #coord = (tlist[0], tlist[1], tlist[2], tlist[3], tlist[4])
-    #print(f"\n111\n")
-    #return coord
 
-testcoord: Coord = ((2,1), (0,1), (1,0), (0,1), (1,0), (14, 12))
+testcoord: Coord = ((2,1), (0b0101, 0b1010), (14, 12))
 
 temp(0, 0, testcoord)
 temp(0, 1, testcoord)
+temp(0, 32, testcoord)
+
+((2,1), (0b0000,0b0000), (13, 1))
