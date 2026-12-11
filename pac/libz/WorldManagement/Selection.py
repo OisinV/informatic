@@ -19,17 +19,39 @@ class LoadedZone():
         # example: self.Zone[X][Y][x][y]
         # Where X and Y are coords of the chunk, x and y are coords inside chunk
 
-def _test():
-    testPlayer: tuple[
-        tuple[int,int], # l4
-        tuple[Literal[0,1],Literal[0,1]], # l3
-        tuple[Literal[0,1],Literal[0,1]], # l2
-        tuple[Literal[0,1],Literal[0,1]], # l1
-        tuple[Literal[0,1],Literal[0,1]], # l0
-        tuple[int,int] # chunk
-        ] = ((2,1), (0,1), (1,0), (0, 1), (1, 0), (14, 12))
-    # l4: (x,y) l3: (x,y) l2: (x,y) l1: (x,y) l0: (x,y) chunk: (x,y)
-    # l4: max infinite, l3: literal 0 or 1 xy, l2: literal 0 or 1 xy, l1: literal 0 or 1 xy, l0: literal 0 or 1 xy, chunk: 0,16 xy
+class ChunkSelector:
+    def Offset(
+            Coordinates:Coordl0|Coord,
+            *, Offset:tuple[int, int]|None=None,
+            XOffset:int|None=None,
+            YOffset:int|None=None) -> Coordl0|Coord:
+        if Offset != None:
+            XOffset, YOffset = Offset
+
+
+        if XOffset < 0:
+            x = -((Coordinates[1][0] - XOffset) & 0b1111)
+            xl4 = (((XOffset + Coordinates[1][0]) - x) // 32) + Coordinates[0][0]
+
+        else:
+            x = (Coordinates[1][0] + XOffset) & 0b1111
+            xl4 = (((XOffset + Coordinates[1][0]) - x) // 32) + Coordinates[0][0]
+
+
+        if YOffset < 0:
+            y = -((Coordinates[1][1] - YOffset) & 0b1111)
+            yl4 = (((YOffset + Coordinates[1][1]) - y) // 32) + Coordinates[0][1]
+
+        else:
+            y = (Coordinates[1][1] + YOffset) & 0b1111
+            yl4 = (((YOffset + Coordinates[1][1]) - y) // 32) + Coordinates[0][1]
+
+        try:
+            Coordinates[2]
+            print(f"x: {xl4}, {x}, {bin(x)}, {Coordinates[2][0]}, y: {yl4}, {y}, {bin(y)}, {Coordinates[2][1]}")
+            return (xl4, yl4), (x, y), Coordinates[2]
+        except:
+            return (xl4, yl4), (x, y)
 
 def temp(xplus: int, yplus:int, cor:Coordl0|Coord):
     print("\nStart\n")
@@ -46,10 +68,11 @@ def temp(xplus: int, yplus:int, cor:Coordl0|Coord):
 
     return
 
+cs = ChunkSelector
+
 testcoord: Coord = ((2,1), (0b0101, 0b1010), (14, 12))
+alttest = ((2,1), (0b0000,0b0000), (13, 1))
 
-temp(0, 0, testcoord)
-temp(0, 1, testcoord)
-temp(0, 32, testcoord)
-
-((2,1), (0b0000,0b0000), (13, 1))
+cs.Offset(alttest, Offset=(0,0))
+cs.Offset(alttest, Offset=(2,1))
+cs.Offset(alttest, Offset=(-2,1))
