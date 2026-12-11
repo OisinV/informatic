@@ -53,21 +53,6 @@ class ChunkSelector:
         except:
             return (xl4, yl4), (x, y)
 
-def temp(xplus: int, yplus:int, cor:Coordl0|Coord):
-    print("\nStart\n")
-
-    x = (cor[1][0] + xplus) & 0b1111
-    xl4 = (((xplus + cor[1][0]) - x) // 32) + cor[0][0]
-
-    y = (cor[1][1] + yplus) & 0b1111
-    yl4 = (((yplus + cor[1][1]) - y) // 32) + cor[0][1]
-
-    print(f"x: {bin(x)}, {x}, {bin(xl4)}, {xl4}, y: {bin(y)}, {y}, {bin(yl4)}, {yl4}")
-
-    print("\nEnd\n")
-
-    return
-
 cs = ChunkSelector
 
 testcoord: Coord = ((2,1), (0b0101, 0b1010), (14, 12))
