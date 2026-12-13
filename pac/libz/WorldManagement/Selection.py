@@ -1,13 +1,6 @@
 from typing import Any
 from .. import CommonTranslator as ct
-
-type WorldSave = dict[int, dict[int,
-                                dict[int, dict[int,
-                                               dict[int, dict[int,
-                                                              dict[int, dict[int,
-                                                                             dict[int, dict[int,
-                                                                                            list[list[str]]]]]]]]]]
-]]
+from .World import World
 
 type chunk = list[list[str, Any]]
 type Coord = tuple[
@@ -25,18 +18,16 @@ type l0 = list[list[list[list[str, Any]]]]
 playercortest = ((2,3), (0b0101, 0b1101), (5, 13))
 
 class LoadedZone():
+    LoadZoneSize = 32
+
     def __init__(self):
         self.Zone: list[list[list[list]]] = []
         # example: self.Zone[X][Y][x][y]
         # Where X and Y are coords of the chunk, x and y are coords inside chunk
 
-    def LoadZone(self):
-        for YSel in range(-128, 128):
-            YList = ct.BitByteTl.BitToList(_an.cs.YOffset(playercortest, YSel), 4)
-            
-            for XSel in range(-128, 128):
-                XList = ct.BitByteTl.BitToList(_an.cs.XOffset(playercortest, XSel), 4)
-                self.Zone
+    def UpdateZone(self):
+        pass
+                    
 
 class ChunkSelector:
     def Offset(
@@ -73,35 +64,20 @@ class ChunkSelector:
         except:
             return (xl4, yl4), (x, y)
 
-    def YOffset(Coordinates:Coord|Coordl0, Offset:int):
+    def SingleOffset(Coordinates:tuple[int, int, int], Offset:int):
         if Offset < 0:
-            y = -((Coordinates[1][1] - Offset) & 0b1111)
-            yl4 = (((Offset + Coordinates[1][1]) - y) // 32) + Coordinates[0][1]
+            o = -((Coordinates[1] - Offset) & 0b1111)
+            ol4 = (((Offset + Coordinates[1]) - o) // 32) + Coordinates[0]
 
         else:
-            y = (Coordinates[1][1] + Offset) & 0b1111
-            yl4 = (((Offset + Coordinates[1][1]) - y) // 32) + Coordinates[0][1]
+            o = (Coordinates[1] + Offset) & 0b1111
+            ol4 = (((Offset + Coordinates[1]) - o) // 32) + Coordinates[0]
 
         try:
             Coordinates[2]
-            return yl4, y, Coordinates[2][1]
+            return ol4, o, Coordinates[2]
         except:
-            return yl4, y
-
-    def XOffset(Coordinates:Coord|Coordl0, Offset:int):
-        if Offset < 0:
-            x = -((Coordinates[1][0] - Offset) & 0b1111)
-            xl4 = (((Offset + Coordinates[1][0]) - x) // 32) + Coordinates[0][0]
-
-        else:
-            x = (Coordinates[1][0] + Offset) & 0b1111
-            xl4 = (((Offset + Coordinates[1][0]) - x) // 32) + Coordinates[0][0]
-
-        try:
-            Coordinates[2]
-            return xl4, x, Coordinates[2][0]
-        except:
-            return xl4, x
+            return ol4, o
 
 class _an:
     cs = ChunkSelector

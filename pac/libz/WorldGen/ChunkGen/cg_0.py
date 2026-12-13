@@ -67,9 +67,3 @@ class MazeT0:
                     break
 
             self.Maze[cor[0]][cor[1]] = 0x2
-
-    def Start(self):
-        tunnels = 10 + self.rnd.randint(0, 15)
-
-        for i in range(tunnels):
-            self.Tunnel()
