@@ -32,10 +32,8 @@ class MazeT0:
         self.Maze[cor[0]][cor[1]] = "2"
 
         for i in range(MaxTR):
-            print("looped")
 
             direction = self.rnd.randint(1,4)
-            print(direction)
 
             DeltaCorDirection = {
                 # random direction interger: (dx, dy)
@@ -59,11 +57,9 @@ class MazeT0:
             dcor = DeltaCorDirection[direction]
 
             cor = cor[0] + dcor[0], cor[1] + dcor[1]
-            print(cor)
 
             if not self.Maze[cor[0]][cor[1]] in ["0", "1"]:
                 if self.rnd.randint(1, 4) == 4:
-                    print("Same a few times")
                     break
 
             self.Maze[cor[0]][cor[1]] = "2"

@@ -60,7 +60,6 @@ class ChunkSelector:
 
         try:
             Coordinates[2]
-            print(f"x: {xl4}, {x}, {bin(x)}, {Coordinates[2][0]}, y: {yl4}, {y}, {bin(y)}, {Coordinates[2][1]}")
             return (xl4, yl4), (x, y), Coordinates[2]
         except:
             return (xl4, yl4), (x, y)
@@ -88,7 +87,6 @@ def _test():
     saad = LoadedZone(vwg)
 
     saad.UpdateZone(alttest)
-    print(saad.Zone)
     with open("var.txt", "w") as File:
         File.write(str(saad.Zone))
 
