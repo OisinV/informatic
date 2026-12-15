@@ -4,10 +4,11 @@ worldgen = "0"
 Tile = 30
 
 import random as rnd
-from ChunkGen import cg0 as cg
+from .ChunkGen import cg0 as cg
 
 from .. import CommonTranslator as ct
-from ..WorldManagement import World, Selection
+from ..WorldManagement.World import World
+from ..WorldManagement import Selection
 
 # Tile meanings:
 # 0 = not yet genned
@@ -16,10 +17,14 @@ from ..WorldManagement import World, Selection
 # This is all for now, this is a test version of worldgen
 
 class WorldGen:
-    def init(self, seed:int):
-        self.intseed = 0
+    def __init__(self, seed:str, WorldHook):
+        self.trueseed = ct.Base62.decode(seed)
+        self.intseed = ct.Base62.decode(seed)
+        self.wrld = WorldHook
 
-    def LoadZone(Size:int|tuple[int,int], Cor:tuple[tuple[int, int], tuple[int, int], tuple[int, int]]):
+    def LoadZone(self, Size:int|tuple[int,int], Cor:tuple[tuple[int, int], tuple[int, int], tuple[int, int]]):
+        lworld:dict = self.wrld.world
+        Zone: list[list[str]] = [['0' for _ in range(-Size, Size)] for _ in range(-Size, Size)]
         for YSel in range(-Size, Size):
             Ycor = Selection.ChunkSelector.SingleOffset((Cor[0][1], Cor[1][1]), YSel)
             YList = ct.BitByteTl.BitToList(Ycor[1], 4)
@@ -29,15 +34,33 @@ class WorldGen:
                 XList = ct.BitByteTl.BitToList(Xcor[1], 4)
 
                 try:
-                    Zone[YSel][XSel] = World.world[Xcor[0]][Ycor[0]][XList[0]][YList[0]][XList[1]][YList[1]][XList[2]][YList[2]][XList[3]][YList[3]]
+                    Zone[YSel][XSel] = lworld[Xcor[0]][Ycor[0]][XList[0]][YList[0]][XList[1]][YList[1]][XList[2]][YList[2]][XList[3]][YList[3]]
                 except KeyError:
-                    WorldGen.Start()
+                    Zone[YSel][XSel] = self.Start(Cor, YList, XList)
 
-    def Start():
-        Maze = cg.MazeT0(f"{WorldGen.intseed:x}")
-        tunnels = 10 + Maze.rnd.randint(0, 15)
+        return Zone
+
+    def Start(self, Coord:tuple[tuple[int,int],tuple[int,int],tuple[int,int]]|tuple[tuple[int,int],tuple[int,int]], YList, XList):
+        MazeAP = cg.MazeT0(f"{ct.Base62.encode(self.intseed+Coord[0][0]+Coord[0][1]+Coord[1][0]+Coord[1][1])}")
+        tunnels = 10 + MazeAP.rnd.randint(0, 15)
+
+        lworld:dict = self.wrld.world
 
         for i in range(tunnels):
-            Maze.Tunnel()
+            MazeAP.Tunnel()
 
-        WorldGen.intseed += 5
+        Chunk = MazeAP.Maze
+
+        _Keys = [
+            Coord[0][0], Coord[0][1], XList[0],
+            YList[0], XList[1], YList[1],
+            XList[2], YList[2], XList[3]
+        ]
+
+        for k in _Keys:
+            l0World = lworld.setdefault(k, {})
+
+        l0World[YList[3]] = Chunk
+
+        del MazeAP
+        return Chunk

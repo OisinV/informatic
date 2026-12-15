@@ -17,7 +17,7 @@ class MazeT0:
         self.rnd = rnd.Random(seed)
 
         # Create the maze
-        self.Maze: list[list[str]] = [[0x1 for _ in range(18)] for _ in range(18)]
+        self.Maze: list[list[str]] = [["1" for _ in range(18)] for _ in range(18)]
 
     def RandomOrigin(self):
         cor = (self.rnd.randint(1, 16), self.rnd.randint(1, 16))
@@ -29,7 +29,7 @@ class MazeT0:
         cor = self.RandomOrigin()
         MaxTR = 30 + self.rnd.randint(-23, 15)
 
-        self.Maze[cor[0]][cor[1]] = 0x2
+        self.Maze[cor[0]][cor[1]] = "2"
 
         for i in range(MaxTR):
             print("looped")
@@ -61,9 +61,9 @@ class MazeT0:
             cor = cor[0] + dcor[0], cor[1] + dcor[1]
             print(cor)
 
-            if not self.Maze[cor[0]][cor[1]] in [0x0, 0x1]:
+            if not self.Maze[cor[0]][cor[1]] in ["0", "1"]:
                 if self.rnd.randint(1, 4) == 4:
                     print("Same a few times")
                     break
 
-            self.Maze[cor[0]][cor[1]] = 0x2
+            self.Maze[cor[0]][cor[1]] = "2"

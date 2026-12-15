@@ -1,6 +1,7 @@
 from typing import Any
 from .. import CommonTranslator as ct
 from .World import World
+from ..WorldGen import Worldgen0 as wg
 
 type chunk = list[list[str, Any]]
 type Coord = tuple[
@@ -20,14 +21,14 @@ playercortest = ((2,3), (0b0101, 0b1101), (5, 13))
 class LoadedZone():
     LoadZoneSize = 32
 
-    def __init__(self):
-        self.Zone: list[list[list[list]]] = []
+    def __init__(self, WorldGenBind):
+        self.vwg = WorldGenBind
+        self.Zone: list[list[list[list]]] = [['0' for x in range(-self.LoadZoneSize, self.LoadZoneSize)] for _ in range(-self.LoadZoneSize, self.LoadZoneSize)]
         # example: self.Zone[X][Y][x][y]
         # Where X and Y are coords of the chunk, x and y are coords inside chunk
 
-    def UpdateZone(self):
-        pass
-                    
+    def UpdateZone(self, Cor):
+        self.Zone = self.vwg.LoadZone(self.LoadZoneSize, Cor)
 
 class ChunkSelector:
     def Offset(
@@ -79,8 +80,17 @@ class ChunkSelector:
         except:
             return ol4, o
 
-class _an:
-    cs = ChunkSelector
+def _test():
+    wrld = World()
+    vwg = wg.WorldGen("PANZER", wrld)
+
+    global saad
+    saad = LoadedZone(vwg)
+
+    saad.UpdateZone(alttest)
+    print(saad.Zone)
+    with open("var.txt", "w") as File:
+        File.write(str(saad.Zone))
 
 #testcoord: Coord = ((2,1), (0b0101, 0b1010), (14, 12))
 alttest = ((2,1), (0b0000,0b0000), (13, 1))
@@ -88,3 +98,6 @@ alttest = ((2,1), (0b0000,0b0000), (13, 1))
 #_an.cs.Offset(alttest, Offset=(0,0))
 #_an.cs.Offset(alttest, Offset=(2,1))
 #_an.cs.Offset(alttest, Offset=(-2,1))
+
+if __name__ == '__main__':
+    _test()
