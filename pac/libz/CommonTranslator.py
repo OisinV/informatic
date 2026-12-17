@@ -34,11 +34,10 @@ class Base62:
         return ''.join(arr)
 
     def decode(string):
-        """Decode a Base X encoded string into the number
-
-        Arguments:
-        - `string`: The encoded string
-        """
+        """Decode a Base X encoded string into the number  
+  
+        Arguments:  
+        - `string`: The encoded string"""
         base = len(Base62.b62)
         strlen = len(string)
         num = 0

@@ -48,16 +48,27 @@ class MazeT0:
             elif cor[1] == 0:
                 DeltaCorDirection[3] = (0, 1) # Check if near edge of top
 
-            if cor[0] == 0:
-                DeltaCorDirection[2] = (-1, 0) # Check if near edge of left
-            elif cor[0] == 17:
+            if cor[0] == 17:
                 DeltaCorDirection[4] = (1, 0) # Check if near edge of right
+            elif cor[0] == 0:
+                DeltaCorDirection[2] = (-1, 0) # Check if near edge of left
             # ^^^ The "no you don't" code
 
             dcor = DeltaCorDirection[direction]
 
             cor = cor[0] + dcor[0], cor[1] + dcor[1]
 
+            if cor[1] > 17:
+                cor[1] = (17, cor[0])
+            elif cor[1] < 0:
+                cor[1] = (0, cor[0])
+
+            if cor[0] > 17:
+                cor = (17, cor[1])
+            elif cor[0] < 0:
+                cor[0] = (0, cor[1])
+
+            print(cor)
             if not self.Maze[cor[0]][cor[1]] in ["0", "1"]:
                 if self.rnd.randint(1, 4) == 4:
                     break

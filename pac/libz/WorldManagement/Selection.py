@@ -2,6 +2,7 @@ from typing import Any
 from .. import CommonTranslator as ct
 from .World import World
 from ..WorldGen import Worldgen0 as wg
+from sqlite3 import OperationalError
 
 type chunk = list[list[str, Any]]
 type Coord = tuple[
@@ -21,14 +22,24 @@ playercortest = ((2,3), (0b0101, 0b1101), (5, 13))
 class LoadedZone():
     LoadZoneSize = 32
 
-    def __init__(self, WorldGenBind):
+    def __init__(self, WorldGenBind:wg.World, WorldHook:World):
         self.vwg = WorldGenBind
+        self.wrld = WorldHook
         self.Zone: list[list[list[list]]] = [['0' for x in range(-self.LoadZoneSize, self.LoadZoneSize)] for _ in range(-self.LoadZoneSize, self.LoadZoneSize)]
         # example: self.Zone[X][Y][x][y]
         # Where X and Y are coords of the chunk, x and y are coords inside chunk
 
-    def UpdateZone(self, Cor):
-        self.Zone = self.vwg.LoadZone(self.LoadZoneSize, Cor)
+    def UpdateZone(self, Cor:tuple[tuple[int, int], tuple[int, int], tuple[int, int]]):
+        for YSel in range(-self.LoadZoneSize, self.LoadZoneSize):
+            Ycor = ChunkSelector.SingleOffset((Cor[0][1], Cor[1][1]), YSel)
+            
+            for XSel in range(-self.LoadZoneSize, self.LoadZoneSize):
+                Xcor = ChunkSelector.SingleOffset((Cor[0][0], Cor[1][0]), XSel)
+
+                try:
+                    self.Zone[YSel][XSel] = self.wrld.ReadWorldByCoord(((Ycor[0], Xcor[0]), (Ycor[1], Xcor[1])))
+                except OperationalError:
+                    self.Zone[YSel][XSel] = self.vwg.Start(((Ycor[0], Xcor[0]), (Ycor[1], Xcor[1])))
 
 class ChunkSelector:
     def Offset(
@@ -80,15 +91,15 @@ class ChunkSelector:
             return ol4, o
 
 def _test():
-    wrld = World()
+    wrld = World("save0")
     vwg = wg.WorldGen("PANZER", wrld)
 
     global saad
-    saad = LoadedZone(vwg)
+    saad = LoadedZone(vwg, wrld)
 
     saad.UpdateZone(alttest)
-    with open("var.txt", "w") as File:
-        File.write(str(saad.Zone))
+    #with open("var.txt", "w") as File:
+    #    File.write(str(saad.Zone))
 
 #testcoord: Coord = ((2,1), (0b0101, 0b1010), (14, 12))
 alttest = ((2,1), (0b0000,0b0000), (13, 1))
