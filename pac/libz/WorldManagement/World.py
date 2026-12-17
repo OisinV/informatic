@@ -3,6 +3,7 @@ SERVER NOTE: THIS IS ONLY FOR SERVER, CLIENT SHOULD NOT BE ABLE TO ACCESS THIS, 
 
 import os
 import sqlite3 as sql
+from libz import FilePointer
 
 type WorldSave = dict[int, dict[int,
                                 dict[int, dict[int,
@@ -16,9 +17,9 @@ class World():
     """Stores chunks in sql at chosen storage location (maybe custom storage location?), and also stores the ram location for the world"""
     def __init__(self, SelectedSave:str):
 
-        os.makedirs("../../storage/Saves", exist_ok=True)
+        os.makedirs(os.path.join(FilePointer.SAVES), exist_ok=True)
 
-        self.con = sql.connect(f"../../storage/Saves/{SelectedSave}.sqlite3")
+        self.con = sql.connect(os.path.join(FilePointer.SAVES, f"{SelectedSave}.sqlite3"))
         self.cur = sql.Cursor(self.con)
 
     def ReadWorldByCoord(self, cor:tuple[tuple[int, int], tuple[int, int]]|tuple[tuple[int, int], tuple[int, int], tuple[int, int]]):

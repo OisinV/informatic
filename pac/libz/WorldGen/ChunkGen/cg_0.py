@@ -59,16 +59,15 @@ class MazeT0:
             cor = cor[0] + dcor[0], cor[1] + dcor[1]
 
             if cor[1] > 17:
-                cor[1] = (17, cor[0])
+                cor = (cor[0], 17)
             elif cor[1] < 0:
-                cor[1] = (0, cor[0])
+                cor = (cor[0], 0)
 
             if cor[0] > 17:
                 cor = (17, cor[1])
             elif cor[0] < 0:
-                cor[0] = (0, cor[1])
+                cor = (0, cor[1])
 
-            print(cor)
             if not self.Maze[cor[0]][cor[1]] in ["0", "1"]:
                 if self.rnd.randint(1, 4) == 4:
                     break
