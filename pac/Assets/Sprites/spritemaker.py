@@ -1,4 +1,9 @@
-SpriteStr = dict[str, tuple[tuple[tuple[int, ...], ...], ...]] = {
+from PIL import Image
+from os import path
+
+FILEDIR = path.dirname(path.abspath(__file__))
+
+SpriteStr: dict[str, tuple[tuple[tuple[int, ...], ...], ...]] = {
     "ply": (
     (
         (0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0),
@@ -60,3 +65,23 @@ SpriteStr = dict[str, tuple[tuple[tuple[int, ...], ...], ...]] = {
     ),
 )
 }
+
+colmapping = {
+    0: (0, 0, 0, 0),
+    1: (255, 255, 0, 255),
+    2: (0, 0, 0, 255)
+}
+
+for key, sprite in SpriteStr.items():
+    for NumFrame, frame in enumerate(sprite):
+        im = Image.new("RGBA", size=(len(frame[0]), len(frame)))
+        mapping: list[tuple[int, int, int, int]] = [0 for _ in range(len(frame[0])*len(frame))]
+        y = 0
+        for row in frame:
+            x = 0
+            for cell in row:
+                mapping[x+y] = colmapping[cell]
+                x += 1
+            y += len(frame[0])
+        im.putdata(mapping)
+        im.save(path.join(FILEDIR, f"{key}-{NumFrame}.png"))
