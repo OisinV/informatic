@@ -19,4 +19,4 @@ LIBZ = path.join(GROOT, "libz")
 ASSETS = path.join(GROOT, "Assets")
 
 ###
-SPRITES = path.join(GROOT, "Sprites")
+SPRITES = path.join(ASSETS, "Sprites")
