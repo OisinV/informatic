@@ -1,4 +1,5 @@
-"""The first world gen implemented, allows very little as it is the experimental script"""
+"""The first world gen implemented, allows very little as it is the experimental script  
+ABONDONENT AS IT WAS A TEST"""
 version = "0.0.0a"
 worldgen = "0"
 Tile = 30
@@ -7,8 +8,8 @@ import random as rnd
 from .ChunkGen import cg0 as cg
 
 from .. import CommonTranslator as ct
-from ..WorldManagement.World import World
-from ..WorldManagement import Selection
+from ..WorldManagement import World
+from .. import WorldManagement
 
 # Tile meanings:
 # 0 = not yet genned

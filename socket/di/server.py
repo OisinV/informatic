@@ -5,30 +5,42 @@ import types
 
 sel = selectors.DefaultSelector()
 
-def accept_wrapper(sock):
-    conn, addr = sock.accept()
+def accept_wrapper(socke:sock.socket):
+    conn, addr = socke.accept()
     print(f"Accepted connection from {addr}")
     conn.setblocking(False)
     data = types.SimpleNamespace(addr=addr, inb=b"", outb=b"")
-    events = selectors.EVENT_READ | selectors.EVENT_WRITE
-    sel.register(conn, events, data=data)
+    sel.register(conn, selectors.EVENT_READ, data=data)
 
 def service_connection(key, mask):
-    sock = key.fileobj
+    socke = key.fileobj
     data = key.data
     if mask & selectors.EVENT_READ:
-        recv_data = sock.recv(1024)
+        try:
+            recv_data = socke.recv(1024)
+        except BlockingIOError:
+            return
+        
         if recv_data:
             data.outb += recv_data
+            sel.modify(socke, selectors.EVENT_READ | selectors.EVENT_WRITE, data=data)
         else:
             print(f"Closing connection to {data.addr}")
-            sel.unregister(sock)
-            sock.close()
+            sel.unregister(socke)
+            socke.close()
+            return
+
     if mask & selectors.EVENT_WRITE:
         if data.outb:
             print(f"Echoing {data.outb!r} to {data.addr}")
-            sent = sock.send(data.outb)
-            data.outb = data.outb[sent:]
+            try:
+                sent = socke.send(data.outb)
+                data.outb = data.outb[sent:]
+            except BlockingIOError:
+                return
+
+        if not data.outb:
+            sel.modify(socke, selectors.EVENT_READ, data=data)
 
 host, port = sys.argv[1], int(sys.argv[2])
 lsock = sock.socket(sock.AF_INET, sock.SOCK_STREAM)
