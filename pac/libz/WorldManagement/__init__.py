@@ -9,7 +9,7 @@ from typing import Any
 from .. import CommonTranslator as ct
 
 from .. import WorldGen
-wg = WorldGen.world_gen_ver(1)
+wg = WorldGen.load(1)
 
 type WorldSave = dict[int, dict[int,
                                 dict[int, dict[int,
@@ -82,7 +82,7 @@ playercortest = ((2,3), (0b0101, 0b1101), (5, 13))
 class LoadedZone():
     LoadZoneSize = 32
 
-    def __init__(self, WorldGenBind:wg.World, WorldHook:World):
+    def __init__(self, WorldGenBind:wg.World, WorldHook:World): # pyright: ignore[reportInvalidTypeForm]
         self.vwg = WorldGenBind
         self.wrld = WorldHook
         self.Zone: list[list[list[list]]] = [['0' for x in range(-self.LoadZoneSize, self.LoadZoneSize)] for _ in range(-self.LoadZoneSize, self.LoadZoneSize)]
