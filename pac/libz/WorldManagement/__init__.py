@@ -1351,15 +1351,16 @@ class ChunkSelector:
             return ol4, o
 
 def _test():
-    wrld = World("save0")
-    vwg = wg.WorldGen("PANZER", wrld)
-
-    global saad
-    saad = LoadedZone(vwg, wrld)
-
-    saad.UpdateZone(alttest)
-    #with open("var.txt", "w") as File:
-    #    File.write(str(saad.Zone))
+    pass
+#    wrld = World("save0")
+#    vwg = wg.WorldGen("PANZER", wrld)
+#
+#    global saad
+#    saad = LoadedZone(vwg, wrld)
+#
+#    saad.UpdateZone(alttest)
+#    #with open("var.txt", "w") as File:
+#    #    File.write(str(saad.Zone))
 
 #testcoord: Coord = ((2,1), (0b0101, 0b1010), (14, 12))
 alttest = ((2,1), (0b0000,0b0000), (13, 1))
